@@ -225,11 +225,66 @@
     return sec;
   }
 
+  /* ── фокус: вкладка одного раздела ─────────────────────────
+
+     С 29.11.2026 главная открывается разделом-фокусом — сейчас это
+     «Интенсив к МЭ»: план текстом, карточки дней и архив проверки,
+     без которого не сдать. Всё остальное — во вкладке «Весь курс».
+     Какой раздел в фокусе, решает скрипт выкладки (поле focus индекса);
+     нет поля — вкладок нет, главная как раньше. Вкладка — в адресе:
+     #kurs — весь курс, без хеша — фокус; так ссылку можно переслать. */
+  var DATA = null;
+
+  function onCourse() { return location.hash === "#kurs"; }
+
+  function tabs(focus) {
+    var bar = el("div", "trail-switch home-tabs");
+    bar.setAttribute("role", "tablist");
+    [[focus.title, false], ["Весь курс", true]].forEach(function (t) {
+      var b = el("button", "pill", t[0]);
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-pressed", String(onCourse() === t[1]));
+      b.addEventListener("click", function () {
+        if (onCourse() === t[1]) return;
+        history.replaceState(null, "", t[1] ? "#kurs" : location.pathname + location.search);
+        render(DATA);
+      });
+      bar.appendChild(b);
+    });
+    return bar;
+  }
+
+  /* Раздел-фокус: под плашкой — план (вступление README раздела,
+     разобранное marked), затем карточки дней. */
+  function focusBlock(group) {
+    var sec = block(group);
+    if (group.intro) {
+      var plan = el("div", "panel plan");
+      plan.appendChild(readme(group.intro));
+      var stack = sec.querySelector(".stack");
+      stack.insertBefore(plan, stack.firstChild);
+    }
+    return sec;
+  }
+
   function render(data) {
+    DATA = data;
     var main = document.getElementById("main");
     main.textContent = "";
     var groups = (data.groups || []).filter(function (g) { return g.items && g.items.length; });
     var trails = data.treyly || [];
+    var focus = null;
+    groups.forEach(function (g) { if (data.focus && g.id === data.focus) focus = g; });
+    if (focus) {
+      main.appendChild(tabs(focus));
+      if (!onCourse()) {
+        main.appendChild(focusBlock(focus));
+        if (data.kontest) main.appendChild(kontestBlock(data.kontest));
+        return;
+      }
+      groups = groups.filter(function (g) { return g !== focus; });
+    }
     if (!groups.length && !trails.length && !data.kontest) {
       main.appendChild(el("p", "empty", "Пока здесь ничего нет."));
     }
@@ -237,6 +292,8 @@
     groups.forEach(function (g) { main.appendChild(block(g)); });
     if (data.kontest) main.appendChild(kontestBlock(data.kontest));
   }
+
+  window.addEventListener("hashchange", function () { if (DATA) render(DATA); });
 
   function fail() {
     var main = document.getElementById("main");

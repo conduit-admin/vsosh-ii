@@ -895,3 +895,10 @@ a.row.tap, .set-head.tap { animation: tapRow .4s ease-out; }
   .thumb, .nothumb, .row-logo { width: 48px; height: 48px; }
   .row-logo { padding: 3px; }
 }
+
+/* План раздела-фокуса (29.11.2026): тот же разобранный markdown, что
+   инструкция по проверке, но на листе сразу, без раскрывающейся
+   карточки, и без черты сверху — над ним ничего нет. */
+.panel.plan { padding: 6px 6px 2px; }
+.panel.plan .md { border-top: 0; padding-top: 2px; }
+.home-tabs { margin: 0 0 18px; }

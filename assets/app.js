@@ -232,7 +232,10 @@
      без которого не сдать. Всё остальное — во вкладке «Весь курс».
      Какой раздел в фокусе, решает скрипт выкладки (поле focus индекса);
      нет поля — вкладок нет, главная как раньше. Вкладка — в адресе:
-     #kurs — весь курс, без хеша — фокус; так ссылку можно переслать. */
+     #kurs — весь курс, без хеша — фокус; так ссылку можно переслать.
+     С 30.11.2026 прочие разделы скрипт выкладки может и скрыть: если кроме
+     фокуса разделов нет, вкладок тоже нет — главная и есть фокус; задачники
+     тогда открываются ссылками из плана. */
   var DATA = null;
 
   function onCourse() { return location.hash === "#kurs"; }
@@ -277,8 +280,9 @@
     var focus = null;
     groups.forEach(function (g) { if (data.focus && g.id === data.focus) focus = g; });
     if (focus) {
-      main.appendChild(tabs(focus));
-      if (!onCourse()) {
+      var solo = groups.length === 1;
+      if (!solo) main.appendChild(tabs(focus));
+      if (solo || !onCourse()) {
         main.appendChild(focusBlock(focus));
         if (data.kontest) main.appendChild(kontestBlock(data.kontest));
         return;

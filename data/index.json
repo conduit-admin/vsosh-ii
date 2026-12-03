@@ -87,9 +87,15 @@
        "kind": "Программы тура",
        "date": "",
        "href": "https://conduit-admin.github.io/vsosh-ii/data/files/prog-shpargalka.pdf"
+      },
+      {
+       "title": "Под рукой: шпаргалки",
+       "kind": "Задача-модель: от train до ответа",
+       "date": "",
+       "href": "https://conduit-admin.github.io/vsosh-ii/data/files/model-task-cheatsheet.pdf"
       }
      ],
-     "meta": "11 ссылок"
+     "meta": "12 ссылок"
     },
     {
      "id": "intensive-1",

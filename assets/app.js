@@ -225,32 +225,37 @@
     return sec;
   }
 
-  /* ── фокус: вкладка одного раздела ─────────────────────────
+  /* ── вкладки главной ───────────────────────────────────────
 
      С 29.11.2026 главная открывается разделом-фокусом — сейчас это
      «Интенсив к МЭ»: план текстом, карточки дней и архив проверки,
-     без которого не сдать. Всё остальное — во вкладке «Весь курс».
-     Какой раздел в фокусе, решает скрипт выкладки (поле focus индекса);
-     нет поля — вкладок нет, главная как раньше. Вкладка — в адресе:
-     #kurs — весь курс, без хеша — фокус; так ссылку можно переслать.
-     С 30.11.2026 прочие разделы скрипт выкладки может и скрыть: если кроме
-     фокуса разделов нет, вкладок тоже нет — главная и есть фокус; задачники
-     тогда открываются ссылками из плана. */
+     без которого не сдать. Какой раздел в фокусе, решает скрипт выкладки
+     (поле focus индекса); нет поля — вкладок нет, главная как раньше.
+
+     С 03.12.2026 вкладок до трёх, каждая — только если ей есть что
+     показать: «Туры» — фокус; «Задачники» — все задачники, кроме того,
+     что открывается из плана фокуса (Туры), и архив проверки; «Весь
+     курс» — прочие разделы, если скрипт выкладки их не скрыл. Вкладка —
+     в адресе: без хеша — фокус, #zadachniki, #kurs; так ссылку можно
+     переслать. Одна вкладка — полосы нет, главная и есть фокус. */
   var DATA = null;
 
-  function onCourse() { return location.hash === "#kurs"; }
+  function currentTab(names) {
+    var h = location.hash.replace(/^#/, "");
+    return names.indexOf(h) > 0 ? h : "";
+  }
 
-  function tabs(focus) {
+  function tabs(list, cur) {
     var bar = el("div", "trail-switch home-tabs");
     bar.setAttribute("role", "tablist");
-    [[focus.title, false], ["Весь курс", true]].forEach(function (t) {
-      var b = el("button", "pill", t[0]);
+    list.forEach(function (t) {
+      var b = el("button", "pill", t.title);
       b.type = "button";
       b.setAttribute("role", "tab");
-      b.setAttribute("aria-pressed", String(onCourse() === t[1]));
+      b.setAttribute("aria-pressed", String(cur === t.id));
       b.addEventListener("click", function () {
-        if (onCourse() === t[1]) return;
-        history.replaceState(null, "", t[1] ? "#kurs" : location.pathname + location.search);
+        if (cur === t.id) return;
+        history.replaceState(null, "", t.id ? "#" + t.id : location.pathname + location.search);
         render(DATA);
       });
       bar.appendChild(b);
@@ -280,14 +285,22 @@
     var focus = null;
     groups.forEach(function (g) { if (data.focus && g.id === data.focus) focus = g; });
     if (focus) {
-      var solo = groups.length === 1;
-      if (!solo) main.appendChild(tabs(focus));
-      if (solo || !onCourse()) {
+      var rest = groups.filter(function (g) { return g !== focus; });
+      var books = trails.filter(function (t) { return t.id !== "tour"; });
+      var list = [{ id: "", title: "Туры" }];
+      if (books.length) list.push({ id: "zadachniki", title: "Задачники" });
+      if (rest.length) list.push({ id: "kurs", title: "Весь курс" });
+      var cur = currentTab(list.map(function (t) { return t.id; }));
+      if (list.length > 1) main.appendChild(tabs(list, cur));
+      if (cur === "zadachniki") {
+        main.appendChild(trailsBlock(books));
+      } else if (cur === "kurs") {
+        rest.forEach(function (g) { main.appendChild(block(g)); });
+      } else {
         main.appendChild(focusBlock(focus));
-        if (data.kontest) main.appendChild(kontestBlock(data.kontest));
-        return;
       }
-      groups = groups.filter(function (g) { return g !== focus; });
+      if (data.kontest) main.appendChild(kontestBlock(data.kontest));
+      return;
     }
     if (!groups.length && !trails.length && !data.kontest) {
       main.appendChild(el("p", "empty", "Пока здесь ничего нет."));

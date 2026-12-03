@@ -203,10 +203,17 @@
   }
 
   /* ── задачник ───────────────────────────────────────────────── */
+  /* С 03.12.2026 «Туры» и прочие задачники — разные вкладки главной:
+     переключатель показывает задачники своей вкладки, «Все материалы»
+     ведёт в неё же. Туры — один задачник, у них переключателя нет. */
+  function isTour(id) { return id === "tour"; }
+
   function switcher() {
     var nav = el("nav", "trail-switch");
     nav.setAttribute("aria-label", "Задачники");
-    DATA.treyly.forEach(function (t) {
+    var mine = DATA.treyly.filter(function (t) { return isTour(t.id) === isTour(state.trail); });
+    if (mine.length < 2) return null;
+    mine.forEach(function (t) {
       var a = el("a", "pill");
       a.href = "#" + t.id;
       /* Картинка задачника — кружком в начале пилюли, та же, что миниатюрой
@@ -280,7 +287,10 @@
     main.textContent = "";
     document.title = t.title + " · Задачники · ВсОШ по ИИ";
 
-    main.appendChild(switcher());
+    var sw = switcher();
+    if (sw) main.appendChild(sw);
+    var back = document.querySelector("a.back");
+    if (back) back.setAttribute("href", isTour(state.trail) ? "./" : "./#zadachniki");
 
     var sec = el("section", "block");
     var plate = el("div", "block-head");

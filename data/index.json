@@ -60,6 +60,13 @@
      ]
     },
     {
+     "title": "Математика перед МЭ",
+     "kind": "Шпаргалка",
+     "date": "2026-12-07",
+     "href": "data/files/math-review-cheatsheet.pdf?v=6b1f2482de",
+     "thumb": "data/thumbs/math-review-cheatsheet.png?v=6b1f2482de"
+    },
+    {
      "id": "matricy",
      "title": "Матрицы как преобразования",
      "date": "2026-12-07",
@@ -205,6 +212,20 @@
        "thumb": "data/thumbs/modeli-5-k-srednih-shpargalka.png?v=f46319ec49"
       }
      ]
+    },
+    {
+     "title": "Динамика к муниципу",
+     "kind": "Урок",
+     "date": "2026-12-07",
+     "href": "data/files/municipal-dp.pdf?v=35f86a7d12",
+     "thumb": "data/thumbs/municipal-dp.png?v=35f86a7d12"
+    },
+    {
+     "title": "ML к муниципу",
+     "kind": "Урок",
+     "date": "2026-12-07",
+     "href": "data/files/municipal-ml.pdf?v=ad49080742",
+     "thumb": "data/thumbs/municipal-ml.png?v=ad49080742"
     },
     {
      "title": "Вероятность в задачах ML",

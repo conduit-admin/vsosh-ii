@@ -305,9 +305,9 @@
     main.appendChild(el("p", "empty", "Список не загрузился. Обновите страницу."));
   }
 
-  /* Знак в шапке — кнопка: нажатие только запускает вспышку лучей.
-     Класс снимается и ставится заново, чтобы она повторялась и при
-     нажатии подряд. */
+  /* Логотипы в шапке — кнопки: нажатие запускает анимацию, знак ещё
+     и меняет тему (assets/site.js). Класс снимается и ставится заново,
+     чтобы анимация повторялась и при нажатии подряд. */
   document.querySelectorAll(".logo").forEach(function (btn) {
     btn.addEventListener("click", function () {
       btn.classList.remove("tap");
@@ -319,48 +319,14 @@
     });
   });
 
-  /* ── движение, как на «Лучезарности» ─────────────────────── */
-
-  /* Отклик на касание: класс ставится на pointerdown, анимация доигрывает
-     сама (см. «движение» в style.css). */
-  document.addEventListener("pointerdown", function (e) {
-    var node = e.target.closest && e.target.closest(".pill, .file-pill, a.row, .set-head");
-    if (!node) return;
-    node.classList.remove("tap");
-    void node.offsetWidth;
-    node.classList.add("tap");
-  }, { passive: true });
-
-  /* Вернулись со страницы задачников этого же сайта — главная опускается
-     сверху, как возврат в список на «Лучезарности». Открыли по ссылке —
-     без движения: первая загрузка и там не анимируется. */
-  function fromTrails() {
-    try {
-      var r = new URL(document.referrer);
-      var dir = function (p) { return p.replace(/[^/]*$/, ""); };
-      return r.origin === location.origin && dir(r.pathname) === dir(location.pathname) &&
-        /treyl\.html$/.test(r.pathname);
-    } catch (e) { return false; }
-  }
-
-  function enter(dy) {
-    var main = document.getElementById("main");
-    main.addEventListener("animationend", function done(e) {
-      if (e.target !== main) return;
-      main.classList.remove("entering");
-      main.removeEventListener("animationend", done);
-    });
-    main.style.setProperty("--in-dy", dy);
-    main.classList.add("entering");
-  }
+  /* Экран появляется сразу, без прихода — как на «Лучезарности» с 07.12:
+     движение целого экрана делало сайт тяжелее. Отклик на нажатие —
+     золотой контур, assets/site.js. */
 
   /* no-cache — сверяться с сервером при каждом открытии: список меняется,
      а Pages держит файлы в кэше по десять минут. */
   fetch("data/index.json", { cache: "no-cache" })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (data) {
-      render(data);
-      if (fromTrails()) enter("-9px");
-    })
+    .then(render)
     .catch(fail);
 })();

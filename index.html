@@ -5,10 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Ссылка ходит между товарищами: искать сайт поисковикам незачем. -->
 <meta name="robots" content="noindex, nofollow">
-<!-- Тема одна, светлая, как у «Лучезарности» и 11-1: «only light» —
-     чтобы Chrome на Android с тёмным режимом не перекрашивал страницу. -->
-<meta name="color-scheme" content="only light">
+<!-- Темы две, дневная и ночная, как у «Лучезарности». Тему ставит скрипт
+     ниже, до отрисовки, иначе ночью страница мигнула бы белым: выбор,
+     сохранённый нажатием на знак, а без него настройка системы. Ключ общий
+     для сайтов владельца: они живут на одном адресе conduit-admin.github.io,
+     и ночь, включённая на одном, включена на всех. Тот же ключ — в site.js. -->
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFFFFF">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("conduit-admin:theme"); } catch (e) {}
+  if (t !== "light" && t !== "dark") {
+    t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  document.documentElement.setAttribute("data-theme", t);
+  if (t === "dark") document.querySelector('meta[name="theme-color"]').content = "#000000";
+})();
+</script>
 <title>ВсОШ по ИИ</title>
 <!-- Логотип «Вензель» (23.10.2026): две «И» слиты в одну лигатуру —
      три тонких штамба и две толстые диагонали, засечки волосяные,
@@ -27,7 +41,7 @@
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="assets/fonts/golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=9">
+<link rel="stylesheet" href="assets/style.css?v=10">
 </head>
 <body>
 <div class="wrap">
@@ -64,9 +78,12 @@
          стояло название словами. Заголовок остаётся для читалки экрана. -->
     <h1 class="sr-only">ВсОШ по ИИ — задачи, теория и проверка к ним</h1>
     <!-- Знак «Лучезарности» — справа, как на 11-1: он стоит на всём,
-         что делает владелец. Нажатие — вспышка лучей, страница
-         не перезагружается. -->
-    <button class="logo znak-btn" type="button" aria-label="Лучезарность">
+         что делает владелец. Нажатие — вспышка лучей и смена темы,
+         страница не перезагружается. Обёртка держит под знаком фон
+         страницы — лучи из его центра. -->
+    <span class="brand-wrap">
+    <span class="page-rays" aria-hidden="true"></span>
+    <button class="logo znak-btn" type="button" aria-label="Лучезарность: тёмная тема" aria-pressed="false">
       <svg class="brand-logo znak" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
         <circle cx="50" cy="50" r="50" fill="#000"/>
         <g class="znak-rays" stroke="#FDD17A" stroke-width="2.6">
@@ -81,11 +98,14 @@
           <line x1="43.0" y1="50.0" x2="20.0" y2="50.0"/>
           <line x1="43.9" y1="53.5" x2="15.4" y2="70.0"/>
         </g>
-        <polygon points="50.0,50.0 61.5,76.3 73.0,89.8 67.0,73.1" fill="#fff"/>
-        <polygon points="50.0,50.0 33.0,73.1 27.0,89.8 38.5,76.3" fill="#fff"/>
+        <g class="znak-legs">
+          <polygon points="50.0,50.0 61.5,76.3 73.0,89.8 67.0,73.1" fill="#fff"/>
+          <polygon points="50.0,50.0 33.0,73.1 27.0,89.8 38.5,76.3" fill="#fff"/>
+        </g>
         <circle cx="50" cy="50" r="4.5" fill="#fff"/>
       </svg>
     </button>
+    </span>
   </header>
 
   <!-- Каркас виден, пока скрипт ходит за индексом. -->
@@ -102,6 +122,7 @@
      а не копия. Та же версия, что на «Лучезарности». Не загрузится —
      инструкция покажется простым текстом. -->
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
-<script defer src="assets/app.js?v=5"></script>
+<script defer src="assets/site.js?v=1"></script>
+<script defer src="assets/app.js?v=6"></script>
 </body>
 </html>

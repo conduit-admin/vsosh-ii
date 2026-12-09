@@ -24,24 +24,19 @@
 })();
 </script>
 <title>ВсОШ по ИИ</title>
-<!-- Логотип «Вензель» (23.10.2026): две «И» слиты в одну лигатуру —
-     три тонких штамба и две толстые диагонали, засечки волосяные,
-     контраст наборной антиквы. Вторая диагональ фиолетовая #7A45D1.
-     Плашка белая в чёрной обводке, как блоки «Бумаги». Не похож
-     ни на знак «Лучезарности» (лучи на чёрном круге), ни на «Петли»
-     11-1 (одна непрерывная линия): буквы, квадрат, без золота.
-     Сменил «Ошибку» (21.10.2026, точки и прямая классификатора):
-     владелец хотел другую манеру, не плоский значок в два цвета.
-     Выбран из четырёх: «Орден», «Ворон», «Вензель», «Журавлик».
-     Значок вкладки — тот же рисунок, но штамбы и обводка толще:
-     в 16 точках тонкие пропадают. Плашка белая, поэтому и на тёмной
-     вкладке он виден без перекраски. ?v= у значков — чтобы браузер
-     не держал прежний из кэша. -->
-<link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png?v=2">
+<!-- Логотип «Цифра» (10.12.2026): рукописная семёрка на сетке 7×7,
+     как цифра из набора для распознавания; один пиксель штриха
+     фиолетовый #7A45D1. Плашка белая в чёрной обводке, как блоки
+     «Бумаги». Значок вкладки — тот же рисунок без бледных клеток,
+     клетки и обводка крупнее: в 16 точках тонкое пропадает. Плашка
+     белая, поэтому и на тёмной вкладке он виден без перекраски.
+     Имена файлов значков новые при каждой смене рисунка: браузер
+     и Windows помнят значок по пути. -->
+<link rel="icon" href="assets/favicon-cifra.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/cifra-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="assets/fonts/golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=10">
+<link rel="stylesheet" href="assets/style.css?v=11">
 </head>
 <body>
 <div class="wrap">
@@ -50,29 +45,13 @@
          страницу не перезагружает, а только запускает анимацию.
          Рисунки встроены в разметку: приходят вместе со страницей
          и не мигают пустым местом. -->
-    <button class="logo venzel-btn" type="button" aria-label="ВсОШ по ИИ">
-      <!-- Тот же рисунок, что assets/logo.svg. Поле обрезано по плашке
-           с её обводкой (5–95): в квадрате 0–100 логотип выходил бы мельче
-           знака и отодвинутым от края. Сверх файла — бледная дорожка
-           под фиолетовой диагональю и clipPath уровня: для анимации. -->
-      <svg class="brand-logo venzel" viewBox="5 5 90 90" aria-hidden="true" focusable="false">
-        <defs><clipPath id="venzel-zaliv"><rect class="venzel-uroven" x="40" y="25" width="45" height="50"/></clipPath></defs>
-        <rect x="7" y="7" width="86" height="86" rx="16" fill="#fff" stroke="#141118" stroke-width="3.2"/>
-        <g fill="#141118">
-          <rect x="21.5" y="27" width="5" height="46"/>
-          <rect x="47.5" y="27" width="5" height="46"/>
-          <rect x="73.5" y="27" width="5" height="46"/>
-          <rect x="17.5" y="27" width="13" height="2.6"/>
-          <rect x="17.5" y="70.4" width="13" height="2.6"/>
-          <rect x="43.5" y="27" width="13" height="2.6"/>
-          <rect x="43.5" y="70.4" width="13" height="2.6"/>
-          <rect x="69.5" y="27" width="13" height="2.6"/>
-          <rect x="69.5" y="70.4" width="13" height="2.6"/>
-          <polygon points="21.5,73 36,73 52.5,27 38,27"/>
-        </g>
-        <polygon class="venzel-dorozhka" points="47.5,73 62,73 78.5,27 64,27" fill="#EBE3F8"/>
-        <polygon points="47.5,73 62,73 78.5,27 64,27" fill="#7A45D1" clip-path="url(#venzel-zaliv)"/>
-      </svg>
+    <button class="logo cifra-btn" type="button" aria-label="ВсОШ по ИИ">
+      <!-- Рисунок — тот же, что assets/cifra.svg; вставляет его
+           .agent/meta/vsosh-logo.py в knowledge. Поле обрезано по плашке
+           с обводкой (5–95). Пиксели штриха с номерами — для анимации. -->
+      <!-- logo:start -->
+      <svg class="brand-logo cifra" viewBox="5 5 90 90" aria-hidden="true" focusable="false"><rect x="7" y="7" width="86" height="86" rx="16" fill="#fff" stroke="#141118" stroke-width="3.2"/><rect x="17.7" y="17.7" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="27.1" y="17.7" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="36.5" y="17.7" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="45.9" y="17.7" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="55.3" y="17.7" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="64.7" y="17.7" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="74.1" y="17.7" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="17.7" y="27.1" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="27.1" y="27.1" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="36.5" y="27.1" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="45.9" y="27.1" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="55.3" y="27.1" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="64.7" y="27.1" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="74.1" y="27.1" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="17.7" y="36.5" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="27.1" y="36.5" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="36.5" y="36.5" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="45.9" y="36.5" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="55.3" y="36.5" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="64.7" y="36.5" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="74.1" y="36.5" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="17.7" y="45.9" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="27.1" y="45.9" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="36.5" y="45.9" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="45.9" y="45.9" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="55.3" y="45.9" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="64.7" y="45.9" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="74.1" y="45.9" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="17.7" y="55.3" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="27.1" y="55.3" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="36.5" y="55.3" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="45.9" y="55.3" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="55.3" y="55.3" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="64.7" y="55.3" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="74.1" y="55.3" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="17.7" y="64.7" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="27.1" y="64.7" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="36.5" y="64.7" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="45.9" y="64.7" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="55.3" y="64.7" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="64.7" y="64.7" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="74.1" y="64.7" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="17.7" y="74.1" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="27.1" y="74.1" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="36.5" y="74.1" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="45.9" y="74.1" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="55.3" y="74.1" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="64.7" y="74.1" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="74.1" y="74.1" width="8.2" height="8.2" rx="1.39" fill="#EEECF1"/><rect x="17.7" y="17.7" width="8.2" height="8.2" rx="1.39" fill="#141118" class="px" style="--i:0"/><rect x="27.1" y="17.7" width="8.2" height="8.2" rx="1.39" fill="#141118" class="px" style="--i:1"/><rect x="36.5" y="17.7" width="8.2" height="8.2" rx="1.39" fill="#141118" class="px" style="--i:2"/><rect x="45.9" y="17.7" width="8.2" height="8.2" rx="1.39" fill="#141118" class="px" style="--i:3"/><rect x="55.3" y="17.7" width="8.2" height="8.2" rx="1.39" fill="#141118" class="px" style="--i:4"/><rect x="64.7" y="17.7" width="8.2" height="8.2" rx="1.39" fill="#141118" class="px" style="--i:5"/><rect x="55.3" y="27.1" width="8.2" height="8.2" rx="1.39" fill="#141118" class="px" style="--i:6"/><rect x="64.7" y="27.1" width="8.2" height="8.2" rx="1.39" fill="#141118" class="px" style="--i:7"/><rect x="55.3" y="36.5" width="8.2" height="8.2" rx="1.39" fill="#141118" class="px" style="--i:8"/><rect x="64.7" y="36.5" width="8.2" height="8.2" rx="1.39" fill="#141118" class="px" style="--i:9"/><rect x="55.3" y="45.9" width="8.2" height="8.2" rx="1.39" fill="#141118" class="px" style="--i:10"/><rect x="45.9" y="55.3" width="8.2" height="8.2" rx="1.39" fill="#141118" class="px" style="--i:11"/><rect x="55.3" y="55.3" width="8.2" height="8.2" rx="1.39" fill="#141118" class="px" style="--i:12"/><rect x="36.5" y="64.7" width="8.2" height="8.2" rx="1.39" fill="#141118" class="px" style="--i:13"/><rect x="45.9" y="64.7" width="8.2" height="8.2" rx="1.39" fill="#141118" class="px" style="--i:14"/><rect x="36.5" y="74.1" width="8.2" height="8.2" rx="1.39" fill="#141118" class="px" style="--i:15"/><rect x="45.9" y="74.1" width="8.2" height="8.2" rx="1.39" fill="#141118" class="px" style="--i:16"/><rect x="45.9" y="45.9" width="8.2" height="8.2" rx="1.39" fill="#7A45D1" class="px" style="--i:17" data-tap-end=""/></svg>
+      <!-- logo:end -->
     </button>
     <!-- Надписи рядом с логотипами нет, как на 11-1; до логотипа здесь
          стояло название словами. Заголовок остаётся для читалки экрана. -->
@@ -123,6 +102,6 @@
      инструкция покажется простым текстом. -->
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script defer src="assets/site.js?v=1"></script>
-<script defer src="assets/app.js?v=6"></script>
+<script defer src="assets/app.js?v=7"></script>
 </body>
 </html>

@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-<rect x="4" y="4" width="92" height="92" rx="18" fill="#fff" stroke="#141118" stroke-width="6"/>
-<g fill="#141118"><rect x="21.5" y="25" width="7" height="50"/><rect x="46.5" y="25" width="7" height="50"/><rect x="71.5" y="25" width="7" height="50"/><rect x="18" y="25" width="14" height="3.6"/><rect x="18" y="71.4" width="14" height="3.6"/><rect x="43" y="25" width="14" height="3.6"/><rect x="43" y="71.4" width="14" height="3.6"/><rect x="68" y="25" width="14" height="3.6"/><rect x="68" y="71.4" width="14" height="3.6"/><polygon points="21.5,75 38.5,75 53.5,25 36.5,25"/></g>
-<polygon points="46.5,75 63.5,75 78.5,25 61.5,25" fill="#7A45D1"/>
-</svg>

@@ -314,7 +314,10 @@
       void btn.offsetWidth;
       btn.classList.add("tap");
     });
-    btn.addEventListener("animationend", function () {
+    btn.addEventListener("animationend", function (e) {
+      /* У «Цифры» пиксели кончают в разное время: ждём последний. */
+      var end = btn.querySelector("[data-tap-end]");
+      if (end && e.target !== end) return;
       btn.classList.remove("tap");
     });
   });

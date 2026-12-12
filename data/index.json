@@ -92,6 +92,13 @@
      "thumb": "data/thumbs/metrics-shpargalka.png?v=0cf311eb56"
     },
     {
+     "title": "Как устроено машинное обучение",
+     "kind": "Урок",
+     "date": "2026-12-12",
+     "href": "data/files/ml-01-intro.pdf?v=0c7b3ff440",
+     "thumb": "data/thumbs/ml-01-intro.png?v=0c7b3ff440"
+    },
+    {
      "title": "Задача-модель: от train до ответа",
      "kind": "Шпаргалка",
      "date": "2026-12-03",

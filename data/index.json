@@ -26,7 +26,19 @@
  ],
  "groups": [
   {
-   "title": "Теория",
+   "title": "Машинное обучение",
+   "items": [
+    {
+     "title": "Как устроено машинное обучение",
+     "kind": "Урок",
+     "date": "2026-12-12",
+     "href": "data/files/ml-01-intro.pdf?v=0c7b3ff440",
+     "thumb": "data/thumbs/ml-01-intro.png?v=0c7b3ff440"
+    }
+   ]
+  },
+  {
+   "title": "Математика",
    "items": [
     {
      "title": "Градиент и оптимизация",
@@ -36,11 +48,51 @@
      "thumb": "data/thumbs/math-01-gradient.png?v=66c49896f0"
     },
     {
-     "title": "Как устроено машинное обучение",
+     "title": "Матрицы как преобразования",
      "kind": "Урок",
      "date": "2026-12-12",
-     "href": "data/files/ml-01-intro.pdf?v=0c7b3ff440",
-     "thumb": "data/thumbs/ml-01-intro.png?v=0c7b3ff440"
+     "href": "data/files/matricy.pdf?v=d2595b0e28",
+     "thumb": "data/thumbs/matricy.png?v=d2595b0e28"
+    },
+    {
+     "title": "Вероятность в задачах ML",
+     "kind": "Шпаргалка",
+     "date": "2026-12-12",
+     "href": "data/files/probability-shpargalka.pdf?v=87807dd18b",
+     "thumb": "data/thumbs/probability-shpargalka.png?v=87807dd18b"
+    }
+   ]
+  },
+  {
+   "title": "Python",
+   "items": [
+    {
+     "title": "Массивы в numpy",
+     "kind": "Урок",
+     "date": "2026-12-12",
+     "href": "data/files/massivy.pdf?v=17e4e4d32d",
+     "thumb": "data/thumbs/massivy.png?v=17e4e4d32d"
+    },
+    {
+     "title": "Матрицы в numpy",
+     "kind": "Шпаргалка",
+     "date": "2026-12-12",
+     "href": "data/files/matricy-shpargalka-numpy.pdf?v=973639be30",
+     "thumb": "data/thumbs/matricy-shpargalka-numpy.png?v=973639be30"
+    },
+    {
+     "title": "Программы тура",
+     "kind": "Шпаргалка",
+     "date": "2026-12-12",
+     "href": "data/files/prog-shpargalka.pdf?v=1f5633ffe0",
+     "thumb": "data/thumbs/prog-shpargalka.png?v=1f5633ffe0"
+    },
+    {
+     "title": "Таблицы в pandas",
+     "kind": "Урок",
+     "date": "2026-12-12",
+     "href": "data/files/tablicy.pdf?v=627e55052f",
+     "thumb": "data/thumbs/tablicy.png?v=627e55052f"
     }
    ]
   }

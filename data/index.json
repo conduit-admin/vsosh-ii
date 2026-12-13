@@ -1,5 +1,5 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "url": "https://conduit-admin.github.io/vsosh-ii/",
  "treyly": [
   {
@@ -31,9 +31,9 @@
     {
      "title": "Как устроено машинное обучение",
      "kind": "Урок",
-     "date": "2026-12-12",
-     "href": "data/files/ml-01-intro.pdf?v=0c7b3ff440",
-     "thumb": "data/thumbs/ml-01-intro.png?v=0c7b3ff440"
+     "date": "2026-12-13",
+     "href": "data/files/ml-01-intro.pdf?v=2556f6b17f",
+     "thumb": "data/thumbs/ml-01-intro.png?v=2556f6b17f"
     }
    ]
   },
@@ -43,23 +43,23 @@
     {
      "title": "Градиент и оптимизация",
      "kind": "Урок",
-     "date": "2026-12-12",
-     "href": "data/files/math-01-gradient.pdf?v=66c49896f0",
-     "thumb": "data/thumbs/math-01-gradient.png?v=66c49896f0"
+     "date": "2026-12-13",
+     "href": "data/files/math-01-gradient.pdf?v=6c13df51ad",
+     "thumb": "data/thumbs/math-01-gradient.png?v=6c13df51ad"
     },
     {
      "title": "Матрицы как преобразования",
      "kind": "Урок",
-     "date": "2026-12-12",
-     "href": "data/files/matricy.pdf?v=d2595b0e28",
-     "thumb": "data/thumbs/matricy.png?v=d2595b0e28"
+     "date": "2026-12-13",
+     "href": "data/files/matricy.pdf?v=484f692112",
+     "thumb": "data/thumbs/matricy.png?v=484f692112"
     },
     {
      "title": "Вероятность в задачах ML",
      "kind": "Шпаргалка",
-     "date": "2026-12-12",
-     "href": "data/files/probability-shpargalka.pdf?v=77fbab1d93",
-     "thumb": "data/thumbs/probability-shpargalka.png?v=77fbab1d93"
+     "date": "2026-12-13",
+     "href": "data/files/probability-shpargalka.pdf?v=c934325c96",
+     "thumb": "data/thumbs/probability-shpargalka.png?v=c934325c96"
     }
    ]
   },
@@ -69,23 +69,23 @@
     {
      "title": "Массивы в numpy",
      "kind": "Урок",
-     "date": "2026-12-12",
-     "href": "data/files/massivy.pdf?v=17e4e4d32d",
-     "thumb": "data/thumbs/massivy.png?v=17e4e4d32d"
+     "date": "2026-12-13",
+     "href": "data/files/massivy.pdf?v=0d31e632cf",
+     "thumb": "data/thumbs/massivy.png?v=0d31e632cf"
     },
     {
      "title": "Матрицы в numpy",
      "kind": "Шпаргалка",
-     "date": "2026-12-12",
-     "href": "data/files/matricy-shpargalka-numpy.pdf?v=973639be30",
-     "thumb": "data/thumbs/matricy-shpargalka-numpy.png?v=973639be30"
+     "date": "2026-12-13",
+     "href": "data/files/matricy-shpargalka-numpy.pdf?v=ecd6d5a857",
+     "thumb": "data/thumbs/matricy-shpargalka-numpy.png?v=ecd6d5a857"
     },
     {
      "title": "Таблицы в pandas",
      "kind": "Урок",
-     "date": "2026-12-12",
-     "href": "data/files/tablicy.pdf?v=627e55052f",
-     "thumb": "data/thumbs/tablicy.png?v=627e55052f"
+     "date": "2026-12-13",
+     "href": "data/files/tablicy.pdf?v=3e305f2d39",
+     "thumb": "data/thumbs/tablicy.png?v=3e305f2d39"
     }
    ]
   }

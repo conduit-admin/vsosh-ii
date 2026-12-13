@@ -34,6 +34,13 @@
      "date": "2026-12-13",
      "href": "data/files/ml-01-intro.pdf?v=d98f691542",
      "thumb": "data/thumbs/ml-01-intro.png?v=d98f691542"
+    },
+    {
+     "title": "Тексты",
+     "kind": "Урок",
+     "date": "2026-12-13",
+     "href": "data/files/ml-06-texts.pdf?v=2fa2b5e30c",
+     "thumb": "data/thumbs/ml-06-texts.png?v=2fa2b5e30c"
     }
    ]
   },

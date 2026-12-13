@@ -283,10 +283,8 @@
     main.appendChild(switcher());
 
     var sec = el("section", "block");
-    var plate = el("div", "block-head");
-    plate.appendChild(el("h2", null, t.title));
-    plate.appendChild(el("span", "block-count", String(t.zadachi.length)));
-    sec.appendChild(plate);
+    // Название и число задач уже видны в выбранной кнопке.
+    sec.appendChild(el("h2", "sr-only", t.title));
 
     var stack = el("div", "stack");
     stack.appendChild(about(t));

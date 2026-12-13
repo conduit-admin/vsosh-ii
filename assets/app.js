@@ -160,7 +160,7 @@
   /* ── задачники ──────────────────────────────────────────────
 
      Задачник — длинный список задач; на главной он одной строкой: название,
-     число задач и метки. Строка ведёт на его страницу treyl.html#<задачник>
+     число задач и первые метки. Строка ведёт на его страницу treyl.html#<задачник>
      в той же вкладке — это часть сайта, а не файл. Число на плашке —
      задачи всех задачников. */
   function trailsBlock(trails) {
@@ -170,7 +170,15 @@
     var stack = el("div", "stack");
     var panel = el("div", "panel");
     trails.forEach(function (t) {
-      var a = row(t);
+      // Все метки доступны в самом задачнике. В оглавлении хватит
+      // двух примеров, длинный перечень занимает пол-экрана.
+      var kind = t.kind || "";
+      var parts = kind.split(" · ");
+      if (parts.length === 2) {
+        var tags = parts[1].split(", ");
+        if (tags.length > 3) kind = parts[0] + " · " + tags.slice(0, 2).join(", ") + "…";
+      }
+      var a = row(Object.assign({}, t, { kind: kind }));
       a.removeAttribute("target");
       a.removeAttribute("rel");
       panel.appendChild(a);

@@ -44,15 +44,15 @@
      "title": "Массивы в numpy",
      "kind": "Урок",
      "date": "2026-12-13",
-     "href": "data/files/massivy.pdf?v=e1d36efbd8",
-     "thumb": "data/thumbs/massivy.png?v=e1d36efbd8"
+     "href": "data/files/massivy.pdf?v=7cb92c5676",
+     "thumb": "data/thumbs/massivy.png?v=7cb92c5676"
     },
     {
      "title": "Матрицы в numpy",
      "kind": "Урок",
      "date": "2026-12-13",
-     "href": "data/files/matricy-numpy.pdf?v=7237822018",
-     "thumb": "data/thumbs/matricy-numpy.png?v=7237822018"
+     "href": "data/files/numpy-matrices.pdf?v=b9680d7f70",
+     "thumb": "data/thumbs/numpy-matrices.png?v=b9680d7f70"
     }
    ]
   }

@@ -41,6 +41,13 @@
      "date": "2026-12-13",
      "href": "data/files/ml-06-texts.pdf?v=2fa2b5e30c",
      "thumb": "data/thumbs/ml-06-texts.png?v=2fa2b5e30c"
+    },
+    {
+     "title": "Деревья решений",
+     "kind": "Урок",
+     "date": "2026-12-13",
+     "href": "data/files/ml-07-trees.pdf?v=e0828bef26",
+     "thumb": "data/thumbs/ml-07-trees.png?v=e0828bef26"
     }
    ]
   },

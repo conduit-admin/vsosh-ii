@@ -1,5 +1,5 @@
 {
- "date": "2026-12-13",
+ "date": "2026-12-17",
  "url": "https://conduit-admin.github.io/vsosh-ii/",
  "treyly": [
   {
@@ -43,11 +43,11 @@
      "thumb": "data/thumbs/ml-06-texts.png?v=2fa2b5e30c"
     },
     {
-     "title": "Деревья решений",
+     "title": "Деревья и случайный лес",
      "kind": "Урок",
-     "date": "2026-12-13",
-     "href": "data/files/ml-07-trees.pdf?v=e0828bef26",
-     "thumb": "data/thumbs/ml-07-trees.png?v=e0828bef26"
+     "date": "2026-12-17",
+     "href": "data/files/ml-07-trees.pdf?v=1237daaa02",
+     "thumb": "data/thumbs/ml-07-trees.png?v=1237daaa02"
     }
    ]
   },

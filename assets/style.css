@@ -923,6 +923,18 @@ body {
 .panel.plan { padding: 6px 6px 2px; }
 .panel.plan .md { border-top: 0; padding-top: 2px; }
 .home-tabs { margin: 0 0 18px; }
+.day-card { padding: 14px; gap: 4px; grid-template-columns: minmax(0, 1fr); }
+.day-head, .day-files { display: flex; align-items: center; gap: 10px; }
+.day-head h3 { margin: 0; font-size: 19px; line-height: 1.3; }
+.day-files { flex-wrap: wrap; margin: 6px 0; gap: 8px; }
+.day-task { padding: 6px 4px; min-height: 40px; }
+.day-task .zad-id { min-width: 3.5em; }
+.day-task .row-label { font-size: 16px; }
+.day-note { margin: 14px 4px 0; font-size: 15px; line-height: 1.5; }
+@media (max-width: 420px) {
+  .day-card { padding: 12px; }
+  .day-files .file-pill { padding: 0 9px; font-size: 14px; }
+}
 
 /* ── ночная тема ───────────────────────────────────────────
 

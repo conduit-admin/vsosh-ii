@@ -239,7 +239,7 @@
      «Интенсив к МЭ»: план текстом, карточки дней и архив проверки,
      без которого не сдать. Всё остальное — во вкладке «Весь курс».
      Какой раздел в фокусе, решает скрипт выкладки (поле focus индекса);
-     нет поля — вкладок нет, главная как раньше. Вкладка — в адресе:
+     без фокуса доступны учебные дни и весь курс. Вкладка — в адресе:
      #kurs — весь курс, без хеша — фокус; так ссылку можно переслать.
      С 30.11.2026 прочие разделы скрипт выкладки может и скрыть: если кроме
      фокуса разделов нет, вкладок тоже нет — главная и есть фокус; задачники
@@ -279,6 +279,54 @@
     return sec;
   }
 
+  function dayNavigation(active) {
+    var nav = el("nav", "trail-switch home-tabs");
+    nav.setAttribute("aria-label", "Разделы курса");
+    [["days", "По дням"], ["kurs", "Весь курс"]].forEach(function (item) {
+      var link = el("a", "pill", item[1]);
+      link.href = "#" + item[0];
+      if (item[0] === active) link.setAttribute("aria-current", "page");
+      nav.appendChild(link);
+    });
+    return nav;
+  }
+
+  function dayList(days) {
+    var section = el("section", "block");
+    section.appendChild(blockHead("Учебные дни", days.length));
+    var stack = el("div", "stack");
+    days.forEach(function (day) {
+      var card = el("article", "panel day-card");
+      var head = el("div", "day-head");
+      head.appendChild(thumbOf(day));
+      var title = "День " + day.number + " · " + day.title;
+      head.appendChild(el("h3", null, title));
+      card.appendChild(head);
+      var files = el("div", "day-files");
+      function download(label, url, ext) {
+        var link = el("a", "file-pill", label);
+        link.href = url;
+        link.download = day.file + "." + ext;
+        link.setAttribute("aria-label", "Скачать " + label + " · " + title);
+        files.appendChild(link);
+      }
+      download("Учебник PDF", day.pdf, "pdf");
+      download("Блокнот IPYNB", day.notebook, "ipynb");
+      card.appendChild(files);
+      day.tasks.forEach(function (task) {
+        var link = el("a", "row day-task");
+        link.href = "treyl.html#" + task.id;
+        link.appendChild(el("span", "zad-id", task.id));
+        link.appendChild(el("span", "row-label", task.title));
+        card.appendChild(link);
+      });
+      stack.appendChild(card);
+    });
+    section.appendChild(stack);
+    section.appendChild(el("p", "day-note", "Распакуй архив с проверкой и положи оба файла дня рядом с kontest.py. Открой блокнот в Jupyter или PyCharm."));
+    return section;
+  }
+
   function render(data) {
     DATA = data;
     var main = document.getElementById("main");
@@ -287,6 +335,15 @@
     var trails = data.treyly || [];
     var focus = null;
     groups.forEach(function (g) { if (data.focus && g.id === data.focus) focus = g; });
+    if (!focus && data.days && data.days.length) {
+      var active = onCourse() ? "kurs" : "days";
+      main.appendChild(dayNavigation(active));
+      if (active === "days") {
+        main.appendChild(dayList(data.days));
+        if (data.kontest) main.appendChild(kontestBlock(data.kontest));
+        return;
+      }
+    }
     if (focus) {
       var solo = groups.length === 1;
       if (!solo) main.appendChild(tabs(focus));

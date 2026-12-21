@@ -1,5 +1,5 @@
 {
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "url": "https://conduit-admin.github.io/vsosh-ii/",
  "treyly": [
   {
@@ -93,6 +93,13 @@
      "date": "2026-12-20",
      "href": "data/files/pandas-tables.pdf?v=7da3d9c50f",
      "thumb": "data/thumbs/pandas-tables.png?v=7da3d9c50f"
+    },
+    {
+     "title": "Регулярные выражения",
+     "kind": "Шпаргалка",
+     "date": "2026-12-21",
+     "href": "data/files/regular-expressions.pdf?v=b7d4f69b1c",
+     "thumb": "data/thumbs/regular-expressions.png?v=b7d4f69b1c"
     }
    ]
   }

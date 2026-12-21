@@ -1,5 +1,5 @@
 {
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "url": "https://conduit-admin.github.io/vsosh-ii/",
  "treyly": [
   {
@@ -52,9 +52,9 @@
     {
      "title": "Линейная регрессия",
      "kind": "Урок",
-     "date": "2026-12-20",
-     "href": "data/files/ml-08-regression.pdf?v=a5b3b42e90",
-     "thumb": "data/thumbs/ml-08-regression.png?v=a5b3b42e90"
+     "date": "2026-12-22",
+     "href": "data/files/ml-08-regression.pdf?v=1e9d1f7969",
+     "thumb": "data/thumbs/ml-08-regression.png?v=1e9d1f7969"
     }
    ]
   },
@@ -76,9 +76,9 @@
     {
      "title": "Массивы в numpy",
      "kind": "Урок",
-     "date": "2026-12-21",
-     "href": "data/files/massivy.pdf?v=42be36eaf5",
-     "thumb": "data/thumbs/massivy.png?v=42be36eaf5"
+     "date": "2026-12-22",
+     "href": "data/files/massivy.pdf?v=f9ba14a804",
+     "thumb": "data/thumbs/massivy.png?v=f9ba14a804"
     },
     {
      "title": "Матрицы в numpy",
@@ -90,9 +90,9 @@
     {
      "title": "Таблицы в pandas",
      "kind": "Урок",
-     "date": "2026-12-21",
-     "href": "data/files/pandas-tables.pdf?v=b529ed8ba9",
-     "thumb": "data/thumbs/pandas-tables.png?v=b529ed8ba9"
+     "date": "2026-12-22",
+     "href": "data/files/pandas-tables.pdf?v=e714a9e359",
+     "thumb": "data/thumbs/pandas-tables.png?v=e714a9e359"
     },
     {
      "title": "Регулярные выражения",
@@ -117,8 +117,8 @@
   {
    "number": 1,
    "title": "Массивы в NumPy",
-   "pdf": "data/files/massivy.pdf?v=42be36eaf5",
-   "thumb": "data/thumbs/massivy.png?v=42be36eaf5",
+   "pdf": "data/files/massivy.pdf?v=f9ba14a804",
+   "thumb": "data/thumbs/massivy.png?v=f9ba14a804",
    "file": "day-01",
    "notebook": "data/files/day-01.ipynb?v=2efc4cee40",
    "tasks": [
@@ -131,8 +131,8 @@
   {
    "number": 2,
    "title": "Таблицы в pandas",
-   "pdf": "data/files/pandas-tables.pdf?v=b529ed8ba9",
-   "thumb": "data/thumbs/pandas-tables.png?v=b529ed8ba9",
+   "pdf": "data/files/pandas-tables.pdf?v=e714a9e359",
+   "thumb": "data/thumbs/pandas-tables.png?v=e714a9e359",
    "file": "day-02",
    "notebook": "data/files/day-02.ipynb?v=f2020ff6fe",
    "tasks": [
@@ -153,10 +153,10 @@
   {
    "number": 3,
    "title": "Линейная регрессия",
-   "pdf": "data/files/ml-08-regression.pdf?v=a5b3b42e90",
-   "thumb": "data/thumbs/ml-08-regression.png?v=a5b3b42e90",
+   "pdf": "data/files/ml-08-regression.pdf?v=1e9d1f7969",
+   "thumb": "data/thumbs/ml-08-regression.png?v=1e9d1f7969",
    "file": "day-03",
-   "notebook": "data/files/day-03.ipynb?v=d8c9b51d5e",
+   "notebook": "data/files/day-03.ipynb?v=e93f7b39f3",
    "tasks": [
     {
      "id": "models3",

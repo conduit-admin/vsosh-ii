@@ -88,6 +88,12 @@
      "thumb": "data/thumbs/numpy-matrices.png?v=b9680d7f70"
     },
     {
+     "title": "Чтение таблиц в pandas",
+     "kind": "Шпаргалка",
+     "date": "2026-12-22",
+     "href": "data/files/pandas-read.pdf?v=001c5e6651"
+    },
+    {
      "title": "Таблицы в pandas",
      "kind": "Урок",
      "date": "2026-12-22",

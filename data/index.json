@@ -79,8 +79,8 @@
      "title": "Вероятность и матрицы",
      "kind": "Урок",
      "date": "2026-12-29",
-     "href": "data/files/math-03-transitions.pdf?v=a1cca4ab5f",
-     "thumb": "data/thumbs/math-03-transitions.png?v=a1cca4ab5f"
+     "href": "data/files/math-03-transitions.pdf?v=a6b84c7502",
+     "thumb": "data/thumbs/math-03-transitions.png?v=a6b84c7502"
     }
    ]
   },
@@ -213,10 +213,10 @@
   {
    "number": 5,
    "title": "Вероятность и матрицы",
-   "pdf": "data/files/math-03-transitions.pdf?v=a1cca4ab5f",
-   "thumb": "data/thumbs/math-03-transitions.png?v=a1cca4ab5f",
+   "pdf": "data/files/math-03-transitions.pdf?v=a6b84c7502",
+   "thumb": "data/thumbs/math-03-transitions.png?v=a6b84c7502",
    "file": "day-05",
-   "notebook": "data/files/day-05.ipynb?v=d966c0d889",
+   "notebook": "data/files/day-05.ipynb?v=b3796bde31",
    "tasks": []
   }
  ]

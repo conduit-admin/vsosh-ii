@@ -67,8 +67,8 @@
      "title": "Деревья и бустинг",
      "kind": "Урок",
      "date": "2026-12-30",
-     "href": "data/files/ml-10-boosting.pdf?v=d1b8879038",
-     "thumb": "data/thumbs/ml-10-boosting.png?v=d1b8879038"
+     "href": "data/files/ml-10-boosting.pdf?v=de0f662d8c",
+     "thumb": "data/thumbs/ml-10-boosting.png?v=de0f662d8c"
     }
    ]
   },
@@ -213,10 +213,10 @@
   {
    "number": 5,
    "title": "Деревья и бустинг",
-   "pdf": "data/files/ml-10-boosting.pdf?v=d1b8879038",
-   "thumb": "data/thumbs/ml-10-boosting.png?v=d1b8879038",
+   "pdf": "data/files/ml-10-boosting.pdf?v=de0f662d8c",
+   "thumb": "data/thumbs/ml-10-boosting.png?v=de0f662d8c",
    "file": "day-05",
-   "notebook": "data/files/day-05.ipynb?v=4ac3638179",
+   "notebook": "data/files/day-05.ipynb?v=14ea93bac1",
    "tasks": []
   }
  ]
